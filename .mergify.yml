@@ -1,0 +1,66 @@
+queue_rules:
+  - name: db166lit
+    queue_conditions:
+      - base=main
+      - label=db166-lit
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    allow_inplace_checks: false
+    draft_bot_account: eyer-mgfy-db01a
+    update_bot_account: eyer-mgfy-db01a
+    merge_bot_account: eyer-mgfy-db01a
+  - name: db166none
+    queue_conditions:
+      - base=main
+      - label=db166-none
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    allow_inplace_checks: false
+  - name: db166tmpl
+    queue_conditions:
+      - base=main
+      - label=db166-tmpl
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    allow_inplace_checks: false
+    draft_bot_account: "{{ author }}"
+    update_bot_account: "{{ author }}"
+    merge_bot_account: "{{ author }}"
+  - name: db166snap
+    queue_conditions:
+      - base=main
+      - label=db166-snap
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    allow_inplace_checks: false
+    merge_bot_account: eyer-mgfy-db01a
+  - name: db166gate
+    queue_conditions:
+      - base=main
+      - label=db166-gate2
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    allow_inplace_checks: false
+    merge_bot_account: "{{ author }}-db166"
+  - name: db166batch
+    queue_conditions:
+      - base=main
+      - label=db166-batch
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 5
+    batch_max_wait_time: 30 s
+    allow_inplace_checks: false
+    draft_bot_account: "{{ author }}"
+    merge_bot_account: "{{ author }}"
