@@ -86,3 +86,24 @@ queue_rules:
     batch_size: 1
     update_method: rebase
     update_bot_account: "{{ author }}"
+  - name: db166batch2
+    queue_conditions:
+      - base=db166-stable2
+      - label=db166-batch2
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 5
+    batch_max_wait_time: 90 s
+    draft_bot_account: "{{ author }}"
+    merge_bot_account: "{{ author }}"
+
+pull_request_rules:
+  - name: db166-mkbot2
+    conditions:
+      - label=db166-mkbot2
+      - merged
+    actions:
+      backport:
+        branches:
+          - db166-stable2
