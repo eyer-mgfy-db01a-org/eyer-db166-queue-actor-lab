@@ -98,6 +98,16 @@ queue_rules:
     draft_bot_account: "{{ author }}"
     merge_bot_account: "{{ author }}"
 
+  - name: db166gatelit
+    queue_conditions:
+      - base=main
+      - label=db166-gatelit
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    merge_bot_account: eyer-mgfy-db01a-db166
+
 pull_request_rules:
   - name: db166-mkbot2
     conditions:
