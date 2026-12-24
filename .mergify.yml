@@ -56,3 +56,33 @@ queue_rules:
     batch_max_wait_time: 60 s
     draft_bot_account: "{{ author }}"
     merge_bot_account: "{{ author }}"
+  - name: db166draftt
+    queue_conditions:
+      - base=db166-stable
+      - label=db166-draftt
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 5
+    batch_max_wait_time: 30 s
+    draft_bot_account: "{{ author }}"
+  - name: db166draftl
+    queue_conditions:
+      - base=db166-stable
+      - label=db166-draftl
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 5
+    batch_max_wait_time: 30 s
+    draft_bot_account: eyer-mgfy-db01a
+  - name: db166upd
+    queue_conditions:
+      - base=main
+      - label=db166-upd
+    merge_conditions:
+      - check-success=db166-gate
+    merge_method: merge
+    batch_size: 1
+    update_method: rebase
+    update_bot_account: "{{ author }}"
