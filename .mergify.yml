@@ -35,7 +35,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    merge_bot_account: eyer-mgfy-db01a
   - name: db166gate
     queue_conditions:
       - base=main
