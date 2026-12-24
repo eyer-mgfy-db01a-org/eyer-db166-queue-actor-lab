@@ -35,6 +35,7 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
+    merge_bot_account: eyer-mgfy-db01a
   - name: db166gate
     queue_conditions:
       - base=main
@@ -46,7 +47,7 @@ queue_rules:
     merge_bot_account: "{{ author }}-db166"
   - name: db166batch
     queue_conditions:
-      - base=main
+      - base=db166-stable
       - label=db166-batch
     merge_conditions:
       - check-success=db166-gate
@@ -55,13 +56,3 @@ queue_rules:
     batch_max_wait_time: 60 s
     draft_bot_account: "{{ author }}"
     merge_bot_account: "{{ author }}"
-
-pull_request_rules:
-  - name: db166-mkbot-pr
-    conditions:
-      - label=db166-mkbot
-      - merged
-    actions:
-      backport:
-        branches:
-          - db166-stable
