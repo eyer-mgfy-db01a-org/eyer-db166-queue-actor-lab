@@ -7,8 +7,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    allow_inplace_checks: false
-    draft_bot_account: eyer-mgfy-db01a
     update_bot_account: eyer-mgfy-db01a
     merge_bot_account: eyer-mgfy-db01a
   - name: db166none
@@ -19,7 +17,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    allow_inplace_checks: false
   - name: db166tmpl
     queue_conditions:
       - base=main
@@ -28,8 +25,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    allow_inplace_checks: false
-    draft_bot_account: "{{ author }}"
     update_bot_account: "{{ author }}"
     merge_bot_account: "{{ author }}"
   - name: db166snap
@@ -40,7 +35,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    allow_inplace_checks: false
     merge_bot_account: eyer-mgfy-db01a
   - name: db166gate
     queue_conditions:
@@ -50,7 +44,6 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 1
-    allow_inplace_checks: false
     merge_bot_account: "{{ author }}-db166"
   - name: db166batch
     queue_conditions:
@@ -60,7 +53,16 @@ queue_rules:
       - check-success=db166-gate
     merge_method: merge
     batch_size: 5
-    batch_max_wait_time: 30 s
-    allow_inplace_checks: false
+    batch_max_wait_time: 60 s
     draft_bot_account: "{{ author }}"
     merge_bot_account: "{{ author }}"
+
+pull_request_rules:
+  - name: db166-mkbot-pr
+    conditions:
+      - label=db166-mkbot
+      - merged
+    actions:
+      backport:
+        branches:
+          - db166-stable
